@@ -1,0 +1,9 @@
+FROM registry.access.redhat.com/ubi9/httpd-24:9.99
+
+ARG BUILD_ENV=dev
+
+COPY html/ /var/www/html/
+
+USER 0
+RUN sed -i "s/@BUILD_ENV@/${BUILD_ENV}/" /var/www/html/index.html
+USER 1001

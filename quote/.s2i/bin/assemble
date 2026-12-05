@@ -1,0 +1,5 @@
+#!/bin/bash
+set -e
+echo "---> custom assemble: writing build info"
+date -u +"built at %Y-%m-%dT%H:%M:%SZ" > /opt/app-root/src/build-info.txt
+echo "---> custom assemble: done"
